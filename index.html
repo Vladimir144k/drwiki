@@ -3,50 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dungeon Rush & Calculators — Wiki</title>
+    <title>Dungeon Rush Wiki</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚔️</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">    <!-- FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">    <!-- Google Fonts: Poppins & Inter -->
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Poppins & Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Chart.js for analytics -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <script>
+    <script> 
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
                         site: {
-                            bg: '#0E1017',
-                            card: '#161924',
-                            cardBorder: 'rgba(255, 255, 255, 0.08)',
-                            cardHover: '#1D2130',
+                            bg: '#0B0D13',
+                            card: '#131620',
+                            cardHover: '#181C28',
                             accent: '#6366F1',
-                            accentHover: '#4F46E5',
                             gold: '#FFC700'
-                        },
-                        rarity: {
-                            common: '#A1A1AA',
-                            uncommon: '#22C55E',
-                            rare: '#3B82F6',
-                            epic: '#A855F7',
-                            legendary: '#F59E0B',
-                            mythic: '#EF4444'
                         }
                     },
                     fontFamily: {
                         sans: ['Poppins', 'Inter', 'sans-serif'],
                         body: ['Inter', 'sans-serif']
-                    },
-                    boxShadow: {
-                        'glow-indigo': '0 0 20px rgba(99, 102, 241, 0.35)',
-                        'glow-gold': '0 0 12px rgba(245, 158, 11, 0.15)',
-                        'glow-mythic': '0 0 25px rgba(239, 68, 68, 0.4)',
-                        'card-depth': '0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5)'
                     }
                 }
             }
@@ -59,765 +38,761 @@
         }
 
         body {
-            background-color: #0E1017;
+            background-color: #0B0D13;
             color: #F3F4F6;
+            font-family: 'Inter', sans-serif;
+            background-image:
+                radial-gradient(ellipse 80% 40% at 50% -10%, rgba(99, 102, 241, 0.16), transparent),
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        h1, h2, h3, h4, .font-display {
             font-family: 'Poppins', sans-serif;
-            background-image: 
-                radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
-                radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.08) 0%, transparent 50%);
-            background-attachment: fixed;
         }
 
-        .pet-card {
-            background-color: #161924;
-            border: 1px solid rgba(255, 255, 255, 0.08);
+        .hub-card {
+            background: linear-gradient(180deg, rgba(23, 27, 39, 0.9) 0%, rgba(18, 21, 31, 0.95) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.07);
             border-radius: 1rem;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .pet-card:hover {
-            border-color: rgba(99, 102, 241, 0.3);
+        .hub-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6);
+            border-color: rgba(99, 102, 241, 0.4);
+            background: linear-gradient(180deg, rgba(28, 33, 48, 0.95) 0%, rgba(21, 25, 37, 0.98) 100%);
+            box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(99, 102, 241, 0.12);
         }
 
-        .pet-input {
-            background-color: #0B0C12;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 0.75rem;
-            color: #FFFFFF;
-            transition: all 0.2s;
-        }
-
-        .pet-input:focus {
-            outline: none;
-            border-color: #6366F1;
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
-        }
-
-        .pet-btn {
-            border-radius: 0.75rem;
-            font-weight: 600;
-            transition: all 0.2s;
-            cursor: pointer;
-        }
-
-        .pet-btn-primary {
-            background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
-            color: white;
-            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
-        }
-
-        .pet-btn-primary:hover {
-            background: linear-gradient(135deg, #4F46E5 0%, #4338CA 100%);
-            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
-            transform: translateY(-1px);
-        }
-
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #0E1017; }
-        ::-webkit-scrollbar-thumb { background: #1F2433; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #2D344B; }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #0B0D13; }
+        ::-webkit-scrollbar-thumb { background: #1E2333; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2D354D; }
     </style>
 </head>
-<body class="min-h-screen relative">
+<body class="min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
 
-    <!-- Back to Top Button -->
-    <button id="backToTop" onclick="scrollToTop()" title="Наверх" 
-            class="fixed top-20 right-6 z-50 p-3 bg-indigo-600/80 hover:bg-indigo-500 text-white rounded-xl shadow-lg border border-indigo-400/30 backdrop-blur-md transition-all duration-300 transform hover:scale-105 opacity-0 pointer-events-none flex items-center justify-center gap-2 text-xs font-semibold">
+    <!-- Кнопка вверх справа внизу в углу -->
+    <button id="backToTop" onclick="scrollToTop()" title="Наверх"
+            class="fixed bottom-6 right-6 z-50 h-10 px-3.5 bg-[#161A26]/90 hover:bg-indigo-600 text-gray-200 hover:text-white rounded-xl shadow-xl border border-white/10 hover:border-indigo-400/50 backdrop-blur-md transition-all duration-200 opacity-0 pointer-events-none flex items-center gap-2 text-xs font-medium">
         <i class="fa-solid fa-arrow-up"></i>
-        <span class="hidden md:inline" data-i18n="system_top">Наверх</span>
+        <span class="hidden sm:inline" data-i18n="system_top">Наверх</span>
     </button>
 
-    <header class="border-b border-white/5 bg-[#12141D]/90 sticky top-0 z-50 backdrop-blur-xl">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+    <!-- Навбар -->
+    <header class="border-b border-white/[0.06] bg-[#0B0D13]/80 sticky top-0 z-40 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
             
-            <!-- Logo & Title -->
-            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('hub')">
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-amber-400 p-0.5 shadow-glow-indigo">
-                    <div class="w-full h-full bg-[#12141D] rounded-[14px] flex items-center justify-center">
-                        <i class="fa-solid fa-gamepad text-amber-400 text-xl"></i>
+            <!-- Так называемое лого -->
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-amber-400 p-[1.5px] shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+                    <div class="w-full h-full bg-[#0E1119] rounded-[10.5px] flex items-center justify-center">
+                        <i class="fa-solid fa-gamepad text-amber-400 text-lg"></i>
                     </div>
                 </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <h1 class="text-lg font-bold tracking-tight text-white">Dungeon <span class="text-indigo-400">Rush</span></h1>
-                    </div>
-                    <p class="text-xs text-gray-400 font-body" data-i18n="index_header">Единый портал знаний</p>
+                <div class="leading-tight">
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">
+                        Dungeon <span class="text-indigo-400">Rush</span>
+                    </h1>
+                    <p class="text-[11px] text-gray-400" data-i18n="index_header">Единый портал знаний</p>
                 </div>
-            </div>
+            </a>
 
-            <!-- Right Side: Info & Language Switcher -->
-            <div class="flex items-center space-x-3 text-xs">
-                <span class="hidden sm:inline-flex items-center px-2.5 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-400 shadow-inner">
-                    <i class="fa-solid fa-code-branch text-amber-400 mr-1.5"></i> 
-                    <a href="changelogs.html">
+            <!-- Последнее обновление -->
+            <div class="flex items-center gap-2.5 text-xs">
+                <a href="changelogs.html"
+                   class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.07] text-gray-300 hover:text-white transition-colors">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                     <span data-i18n="index_last_update">Последнее обновление: date</span>
                 </a>
-                </span>
 
-                <!-- Enhanced Language Toggle Button -->
-                <button id="lang-toggle" 
-                        onclick="toggleLanguage()" 
-                        class="group relative inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-indigo-500/30 hover:border-indigo-500/60 text-slate-200 hover:text-white transition-all duration-200 shadow-md hover:shadow-indigo-500/10 active:scale-95"
+                <!-- Переключатель языка -->
+                <button id="lang-toggle"
+                        onclick="toggleLanguage()"
+                        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-indigo-200 hover:text-white transition-all active:scale-95"
                         title="Switch language / Сменить язык">
-                    <i class="fa-solid fa-globe text-indigo-400 group-hover:rotate-12 transition-transform duration-200"></i>
-                    <div class="flex items-center font-semibold text-xs tracking-wide">
-                        <span id="lang-text" class="text-indigo-300 group-hover:text-amber-400 transition-colors">RU</span>
-                    </div>
+                    <i class="fa-solid fa-globe text-indigo-400"></i>
+                    <span id="lang-text" class="font-semibold tracking-wide">RU</span>
                 </button>
             </div>
-
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16 flex-1 w-full space-y-6">
 
-<!-- SECTION: HUB / DASHBOARD -->
-        <div id="sectionHub" class="space-y-5">
+        <!-- ХЕРО - Левая -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
             
-            <!-- COMPACT HEADER PANEL -->
-            <div class="pet-card p-5 sm:p-6 bg-[#161924] border-indigo-500/20 relative overflow-hidden space-y-4">
-                
-                <!-- Верхняя строка: Заголовок и Кнопка Boosty -->
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
-                    <div class="space-y-1">
-                        <div class="flex items-center gap-2">
-                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight" data-i18n="index_hero_h2">Dungeon Rush Wiki & Calculators</h2>
-                        </div>
-                        <p class="text-xs sm:text-sm text-gray-400 font-body" data-i18n="index_hero_p">
-                            База знаний, калькуляторы клановых очков и гайды по игровым механикам.
-                        </p>
-                    </div>
+            <!-- Ввод -->
+            <div class="lg:col-span-7 rounded-2xl bg-[#131620]/90 border border-white/[0.07] p-5 sm:p-6 flex flex-col justify-between gap-5 relative overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-56 h-56 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-                    <!-- Быстрые действия (Соцсети + Boosty) -->
-                    <div class="flex flex-wrap items-center gap-2">
-                        <!-- Boosty (Выделена оранжевым акцентом) -->
-                        <a href="https://boosty.to/tcan" target="_blank" rel="noopener noreferrer" 
-                           class="inline-flex items-center gap-2 px-3.5 py-2 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white rounded-xl text-xs font-bold shadow-md shadow-orange-500/20 transition-all hover:scale-105 active:scale-95">
-                            <i class="fa-solid fa-heart text-red-800"></i>
-                            <span data-i18n="index_hero_support" class="font-bold text-gray-900">Поддержите проект на Boosty</span>
-                        </a>
-                    </div>
+                <div class="space-y-2.5 relative flex-1 flex flex-col justify-center text-center">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight" data-i18n="index_hero_h2">
+                        Dungeon Rush Wiki & Calculators
+                    </h2>
+                    <p class="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-xl mx-auto" data-i18n="index_hero_p">
+                        База знаний, калькуляторы клановых очков и гайды по игровым механикам.
+                    </p>
                 </div>
 
-                <!-- ОБЯЗАТЕЛЬНАЯ ПЛАШКА "Обратите внимание" (Исправлена для мобильных устройств) -->
-                <div class="relative z-10 p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-xs text-gray-300 space-y-3">
-                    <div class="flex flex-col sm:flex-row sm:items-center gap-2">
-                        <div class="flex items-center gap-1.5 text-red-400 font-bold shrink-0">
-                            <i class="fa-solid fa-triangle-exclamation"></i>
-                            <span data-i18n="index_disclaimer_title">Обратите внимание:</span>
-                        </div>
-                        <p class="leading-relaxed font-body" data-i18n="index_disclaimer_text">
-                            Информация может быть неполной. Нашли ошибку или есть данные? Свяжитесь со мной:
-                        </p>
-                    </div>
-                    
-                    <!-- Кнопки связи (адаптивные на мобилках) -->
-                    <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-red-500/10">
-                        <!-- Discord -->
-                        <a href="https://discord.gg/DpPYQBv762" target="_blank" rel="noopener noreferrer" 
-                           class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#5865F2]/15 hover:bg-[#5865F2]/25 text-[#5865F2] hover:text-white border border-[#5865F2]/30 rounded-lg text-xs transition-all">
-                            <i class="fa-brands fa-discord text-sm"></i>
-                            <span class="font-bold">Discord</span>
-                        </a>
-                        <!-- Telegram -->
-                        <a href="https://t.me/TxxcWst" target="_blank" rel="noopener noreferrer" 
-                           class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#26A5E4]/15 hover:bg-[#26A5E4]/25 text-[#26A5E4] hover:text-white border border-[#26A5E4]/30 rounded-lg text-xs transition-all">
-                            <i class="fa-brands fa-telegram text-sm"></i>
-                            <span class="font-bold">Telegram</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Ультра-компактная строка авторов и легенд -->
-                <div class="pt-3 border-t border-white/5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-400">
-                    <div class="flex items-center gap-1.5">
-                        <i class="fa-solid fa-crown text-amber-400"></i>
-                        <span class="font-bold text-amber-300" data-i18n="index_hero_badge_legends">Легенды:</span>
-                        <span class="text-amber-200 bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/20">Varyag ✨</span>
-                        <span class="text-amber-200 bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/20">Alaphest ✨</span>
-                    </div>
-                    <div class="flex flex-wrap gap-x-3 gap-y-1">
-                        <span><strong class="text-indigo-400" data-i18n="index_hero_badge_code">Код:</strong> <a href="assets/images/tcanquote.jpg" target="_blank" class="text-indigo-100 hover:underline hover:text-indigo-300 transition-colors">Tcan</a></span> | 
-                        <span><strong class="text-cyan-400" data-i18n="index_hero_badge_data">Таблицы:</strong> Elpi The Wiki, Tcan</span> | 
-                        <span><strong class="text-emerald-400" data-i18n="index_hero_badge_info">Данные:</strong> Dikci, Callin, Droulski, 777alexx777, Artlil, 4mok, OG, ahl</span> | 
-                        <span><strong class="text-red-400" data-i18n="index_hero_badge_thank">Благодарность:</strong> Lev, Guppy, Madraso</span>
-                    </div>
-                </div>
-
-            </div>
-
-<!-- DROPDOWN ПАНЕЛЬ: ПОСЛЕДНЕЕ ОБНОВЛЕНИЕ v60 -->
-            <details class="group bg-[#161924] border border-indigo-500/30 hover:border-indigo-500/60 rounded-2xl transition-all duration-300 overflow-hidden shadow-lg shadow-indigo-500/5">
-                <summary class="list-none p-4 sm:p-5 cursor-pointer flex items-center justify-between gap-3 select-none bg-gradient-to-r from-indigo-950/40 via-[#161924] to-purple-950/30 hover:from-indigo-900/40">
-                    <div class="flex items-center gap-3">
-                        <span class="flex h-3 w-3 relative shrink-0">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-3 w-3 bg-amber-500"></span>
+                <!-- Поддержка -->
+                <div class="pt-4 border-t border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative">
+                    <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-gray-400">
+                        <span class="inline-flex items-center gap-1 text-amber-300 font-semibold mr-1">
+                            <i class="fa-solid fa-crown text-amber-400"></i>
+                            <span data-i18n="index_hero_badge_legends">Легенды:</span>
                         </span>
-                        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
-                            <span class="text-xs sm:text-sm font-extrabold text-amber-400 tracking-wide uppercase" data-i18n="v60_new">
-                                НОВОЕ ОБНОВЛЕНИЕ v60.
-                            </span>
-                            <span class="text-xs sm:text-sm font-semibold text-gray-200" data-i18n="v60_new_desc">
-                                НАЖМИТЕ ЧТОБЫ УЗНАТЬ ПОДРОБНЕЕ ОБ ИЗМЕНЕНИЯХ
-                            </span>
-                        </div>
-                    </div>
-                    <div class="w-8 h-8 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 group-open:rotate-180 transition-transform duration-300 shrink-0">
-                        <i class="fa-solid fa-chevron-down text-sm"></i>
-                    </div>
-                </summary>
-
-                <div class="p-5 border-t border-white/5 bg-[#12141D]/80 space-y-6 text-sm">
-                    
-                    <!-- 1. Изменение интерфейса (Stage) -->
-                    <div class="space-y-3">
-                        <h4 class="font-bold text-white flex items-center gap-2">
-                            <i class="fa-solid fa-layer-group text-indigo-400"></i>
-                            <span data-i18n="v60_new_stage">Изменение интерфейса</span>
-                        </h4>
-                        <p class="text-xs text-gray-300 leading-relaxed font-body">
-                            <span data-i18n="v60_new_stage_desc">Теперь этапы в подземельях называются</span> <strong class="text-amber-400">Stage</strong>.<br>
-                            <span class="text-gray-400" data-i18n="v60_new_before">Раньше:</span> <span class="line-through text-red-400/80">Normal 1-1</span> &nbsp;➔&nbsp; <span class="text-gray-400" data-i18n="v60_new_after">Теперь:</span> <span class="text-emerald-400 font-semibold">Normal Stage 1</span>.<br>
-                            <span class="text-gray-300" data-i18n="v60_new_stage_affect">Изменения действуют на: основное подземелье, Dragon's Hoard, Zombie Outbreak, Cultist Ritual, Celestial Ascent и ивент Time Warp.</span>
-                        </p>
-                        <!-- Картинки До / После -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                            <div class="space-y-1">
-                                <span class="text-[11px] text-red-400 font-semibold uppercase tracking-wider block" data-i18n="v60_new_before">Было</span>
-                                <div class="max-w-md w-full bg-[#161924] border border-white/10 rounded-xl overflow-hidden flex items-center justify-center text-gray-500 text-xs">
-                                    <img src="assets/images/update12.png" alt="Интерфейс до обновления" class="w-full h-full object-cover hidden" onload="this.classList.remove('hidden')">
-                                    <!--  <span class="p-2 text-center">[Картинка До: Normal 1-1]</span> -->
-                                </div>
-                            </div>
-                            <div class="space-y-1">
-                                <span class="text-[11px] text-emerald-400 font-semibold uppercase tracking-wider block" data-i18n="v60_new_after">Стало</span>
-                                <div class="max-w-md w-full bg-[#161924] border border-emerald-500/20 rounded-xl overflow-hidden flex items-center justify-center text-gray-500 text-xs">
-                                    <img src="assets/images/Update1.png" alt="Интерфейс после обновления" class="w-full h-full object-cover hidden" onload="this.classList.remove('hidden')">
-                                    <!-- <span class="p-2 text-center">[Картинка После: Normal Stage 1]</span> -->
-                                </div>
-                            </div>
-                        </div>
+                        <span class="px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-200 font-medium">Varyag</span>
+                        <span class="px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-200 font-medium">Alaphest</span>
                     </div>
 
-                    <div class="h-[1px] bg-white/5"></div>
-
-                    <!-- 2. Battle Pass -->
-                    <div class="space-y-3">
-                        <h4 class="font-bold text-white flex items-center gap-2">
-                            <i class="fa-solid fa-[#161924] fa-scroll text-amber-400"></i>
-                            <span data-i18n="v60_new_pass">Изменён вид Battle Pass</span>
-                        </h4>
-                        <p class="text-xs text-gray-300 leading-relaxed font-body" data-i18n="v60_new_pass_desc">
-                            Раньше чтобы прокрутить награды нужно было свайпать снизу вверх. Теперь навигация осуществляется слева направо.
-                        </p>
-                        <!-- Картинки До / После -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                            <div class="space-y-1">
-                                <span class="text-[11px] text-red-400 font-semibold uppercase tracking-wider block" data-i18n="v60_new_before">Было (Вертикально)</span>
-                                <div class="max-w-md w-full bg-[#161924] border border-white/10 rounded-xl overflow-hidden flex items-center justify-center text-gray-500 text-xs">
-                                    <img src="assets/images/update22.png" alt="Battle Pass до" class="w-full h-full object-cover hidden" onload="this.classList.remove('hidden')">
-                                    <!--  <span class="p-2 text-center">[Картинка До: Свайп снизу вверх]</span> -->
-                                </div>
-                            </div>
-                            <div class="space-y-1">
-                                <span class="text-[11px] text-emerald-400 font-semibold uppercase tracking-wider block" data-i18n="v60_new_after">Стало (Горизонтально)</span>
-                                <div class="max-w-md w-full bg-[#161924] border border-emerald-500/20 rounded-xl overflow-hidden flex items-center justify-center text-gray-500 text-xs">
-                                    <img src="assets/images/update2.png" alt="Battle Pass после" class="w-full h-full object-cover hidden" onload="this.classList.remove('hidden')">
-                                    <!-- <span class="p-2 text-center">[Картинка После: Свайп слева направо]</span> -->
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="h-[1px] bg-white/5"></div>
-
-                    <!-- 3. Выбор предметов -->
-                    <div class="space-y-3">
-                        <h4 class="font-bold text-white flex items-center gap-2">
-                            <i class="fa-solid fa-boxes-packing text-red-400"></i>
-                            <span data-i18n="v60_new_equip">Изменён выбор предметов</span>
-                        </h4>
-                        <p class="text-xs text-gray-300 leading-relaxed font-body" data-i18n="v60_new_equip_desc">
-                            Раньше имелась возможность выбирать между предметами и самому решать какой продавать. В новом обновлении ручного выбора нет — предмет продается автоматически.
-                        </p>
-                        <!-- Картинки До / После -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                            <div class="space-y-1">
-                                <span class="text-[11px] text-red-400 font-semibold uppercase tracking-wider block" data-i18n="v60_new_before">Было (Ручной выбор)</span>
-                                <div class="max-w-md w-full bg-[#161924] border border-white/10 rounded-xl overflow-hidden flex items-center justify-center text-gray-500 text-xs">
-                                    <img src="assets/images/update32.png" alt="Выбор предметов до" class="w-full h-full object-cover hidden" onload="this.classList.remove('hidden')">
-                                    <!-- <span class="p-2 text-center">[Картинка До: Ручной выбор]</span> -->
-                                </div>
-                            </div>
-                            <div class="space-y-1">
-                                <span class="text-[11px] text-emerald-400 font-semibold uppercase tracking-wider block" data-i18n="v60_new_after">Стало (Авто-продажа)</span>
-                                <div class="max-w-md w-full bg-[#161924] border border-emerald-500/20 rounded-xl overflow-hidden flex items-center justify-center text-gray-500 text-xs">
-                                    <img src="assets/images/update3.png" alt="Выбор предметов после" class="w-full h-full object-cover hidden" onload="this.classList.remove('hidden')">
-                                    <!-- <span class="p-2 text-center">[Картинка После: Авто-продажа]</span> -->
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="h-[1px] bg-white/5"></div>
-
-                    <!-- 5. Стрелки в Rarity Table -->
-                    <div class="space-y-3">
-                        <h4 class="font-bold text-white flex items-center gap-2">
-                            <i class="fa-solid fa-[#161924] fa-table text-purple-400"></i>
-                            <span data-i18n="v60_new_arrows">Стрелки в Rarity Table</span>
-                        </h4>
-                        <p class="text-xs text-gray-300 leading-relaxed font-body" data-i18n="v60_new_arrows_desc">
-                            В таблицу редкости добавлена удобная навигация стрелками — теперь можно легко просмотреть шансы дропов для уровней от 1 до 200 (Опыт и гемы показывается только текущего уровня).
-                        </p>
-                        <div class="max-w-md w-full bg-[#161924] border border-purple-500/20 rounded-xl overflow-hidden flex items-center justify-center text-gray-500 text-xs">
-                            <img src="assets/images/update5.png" alt="Таблица Rarity Table" class="w-full h-full object-cover hidden" onload="this.classList.remove('hidden')">
-                            <!-- <span class="p-2 text-center">[Картинка: Стрелки переключения уровней 1-200 в Rarity Table]</span> -->
-                        </div>
-                    </div>
-
-                    <div class="h-[1px] bg-white/5"></div>
-
-                    <!-- 6. Эффект получения общей силы -->
-                    <div class="space-y-3">
-                        <h4 class="font-bold text-white flex items-center gap-2">
-                            <i class="fa-solid fa-bolt text-yellow-400"></i>
-                            <span data-i18n="v60_new_power">Эффект получения общей силы</span>
-                        </h4>
-                        <p class="text-xs text-gray-300 leading-relaxed font-body" data-i18n="v60_new_power_desc">
-                            При повышении вашего показателя общей силы под никнеймом появляется специальный анимационный эффект.
-                        </p>
-                        <div class="max-w-md w-full bg-[#161924] border border-yellow-500/20 rounded-xl overflow-hidden flex items-center justify-center text-gray-500 text-xs">
-                            <img src="assets/images/update9.gif" alt="Эффект прироста общей силы" class="w-full h-full object-cover hidden" onload="this.classList.remove('hidden')">
-                            <!-- <span class="p-2 text-center">[GIF: Эффект повышения силы под никнеймом]</span> -->
-                        </div>
-                    </div>
-
-                    <div class="h-[1px] bg-white/5"></div>
-
-                    <!-- 2. Battle Pass -->
-                    <div class="space-y-3">
-                        <h4 class="font-bold text-white flex items-center gap-2">
-                            <i class="fa-solid fa-[#161924] fa fa-filter text-amber-400"></i>
-                            <span data-i18n="v60_new_auto">Изменён вид Auto-Loot</span>
-                        </h4>
-                        <p class="text-xs text-gray-300 leading-relaxed font-body" data-i18n="v60_new_auto_desc">
-                            Раньше окошка автолута выглядела компактно. Теперь выбор редкости выглядят как панельки, а выбор коробок за раз выглядит как ползунок.
-                        </p>
-                        <!-- Картинки До / После -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                            <div class="space-y-1">
-                                <span class="text-[11px] text-red-400 font-semibold uppercase tracking-wider block" data-i18n="v60_new_before">Было (Компактно)</span>
-                                <div class="max-w-md w-full bg-[#161924] border border-white/10 rounded-xl overflow-hidden flex items-center justify-center text-gray-500 text-xs">
-                                    <img src="assets/images/update6.png" alt="Battle Pass до" class="w-full h-full object-cover hidden" onload="this.classList.remove('hidden')">
-                                </div>
-                            </div>
-                            <div class="space-y-1">
-                                <span class="text-[11px] text-emerald-400 font-semibold uppercase tracking-wider block" data-i18n="v60_new_after">Стало (Панельки)</span>
-                                <div class="max-w-md w-full bg-[#161924] border border-emerald-500/20 rounded-xl overflow-hidden flex items-center justify-center text-gray-500 text-xs">
-                                    <img src="assets/images/update51.png" alt="Battle Pass после" class="w-full h-full object-cover hidden" onload="this.classList.remove('hidden')">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </details>
-
-            <!-- SEARCH BAR -->
-            <div class="relative max-w-2xl mx-auto my-3">
-                <div class="relative flex items-center">
-                    <i class="fa-solid fa-magnifying-glass absolute left-4 text-gray-400 text-sm"></i>
-                    <input type="text" id="siteSearch" oninput="filterCards()" data-i18n="index_searchbar" placeholder="Быстрый поиск по сайту..." 
-                           class="w-full pl-11 pr-10 py-2.5 bg-[#161924] border border-white/10 rounded-xl text-sm text-white placeholder-gray-400 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all shadow-inner">
-                    <button id="clearSearch" onclick="clearSearchInput()" class="hidden absolute right-3 text-gray-400 hover:text-white text-xs p-1">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
+                    <a href="https://boosty.to/tcan" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-gray-950 text-xs font-bold shadow-md shadow-orange-500/15 transition-all hover:scale-[1.02] active:scale-95 shrink-0">
+                        <i class="fa-solid fa-heart text-red-700"></i>
+                        <span data-i18n="index_hero_support">Поддержите проект на Boosty</span>
+                    </a>
                 </div>
             </div>
 
-            <!-- CATEGORY 1: CALCULATORS -->
-            <section class="searchable-section">
-                <div class="flex items-center gap-3 my-4">
-                    <div class="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 text-sm">
-                        <i class="fa-solid fa-calculator"></i>
+            <!-- ХЕРО - Правая -->
+            <div class="lg:col-span-5 rounded-2xl bg-[#131620]/90 border border-white/[0.07] p-5 sm:p-6 flex flex-col justify-between gap-4">
+                
+                <!-- Дисклеймер -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center gap-2 text-xs font-bold text-rose-400">
+                        <span class="w-6 h-6 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center">
+                            <i class="fa-solid fa-triangle-exclamation text-[11px]"></i>
+                        </span>
+                        <span data-i18n="index_disclaimer_title">Обратите внимание:</span>
                     </div>
-                    <h3 class="text-[30px] font-bold text-white tracking-wide" data-i18n="index_category_calc">Калькуляторы</h3>
-                    <div class="h-[1px] flex-1 bg-gradient-to-r from-white/10 to-transparent"></div>
+                    <p class="text-xs text-gray-300 leading-relaxed" data-i18n="index_disclaimer_text">
+                        Информация может быть неполной. Нашли ошибку или есть данные? Свяжитесь со мной:
+                    </p>
+                    <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                        <a href="https://discord.gg/DpPYQBv762" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#5865F2]/15 hover:bg-[#5865F2] text-[#7983F5] hover:text-white border border-[#5865F2]/30 text-xs font-semibold transition-colors">
+                            <i class="fa-brands fa-discord"></i>
+                            <span>Discord</span>
+                        </a>
+                        <a href="https://t.me/TxxcWst" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#26A5E4]/15 hover:bg-[#26A5E4] text-[#4DB8EE] hover:text-white border border-[#26A5E4]/30 text-xs font-semibold transition-colors">
+                            <i class="fa-brands fa-telegram"></i>
+                            <span>Telegram</span>
+                        </a>
+                    </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    <!-- Stats -->
-                    <a href="calcs/statcalc.html" data-keywords="stats statistics calculator калькулятор статов характеристики персонажа шмот эквип бонусы" class="pet-card searchable-card p-5 space-y-4 cursor-pointer group block">
-                        <div class="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 text-xl group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-calculator"></i>
+                <!-- Благодарнось -->
+                <div class="pt-3 border-t border-white/[0.06] text-[11px] text-gray-400 leading-relaxed space-y-1">
+                    <div>
+                        <span class="text-indigo-400 font-semibold" data-i18n="index_hero_badge_code">Код:</span>
+                        <a href="assets/images/tcanquote.jpg" target="_blank" class="text-gray-200 hover:text-indigo-300 underline decoration-white/20">Tcan</a>
+                        <span class="mx-1.5 text-white/15">•</span>
+                        <span class="text-cyan-400 font-semibold" data-i18n="index_hero_badge_data">Таблицы:</span>
+                        <span class="text-gray-300">Elpi The Wiki, Tcan</span>
+                    </div>
+                    <div>
+                        <span class="text-emerald-400 font-semibold" data-i18n="index_hero_badge_info">Данные:</span>
+                        <span class="text-gray-300">Dikci, Callin, Droulski, 777alexx777, Artlil, 4mok, OG, ahl</span>
+                    </div>
+                    <div>
+                        <span class="text-rose-400 font-semibold" data-i18n="index_hero_badge_thank">Благодарность:</span>
+                        <span class="text-gray-300">Lev, Guppy, Madraso</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ОБНОВЛЕНИЕ v60 -->
+        <details class="group rounded-2xl bg-[#131620] border border-amber-500/25 hover:border-amber-500/45 transition-colors overflow-hidden">
+            <summary class="list-none px-4 sm:px-5 py-3.5 cursor-pointer flex items-center justify-between gap-3 select-none bg-gradient-to-r from-amber-500/[0.07] via-indigo-500/[0.05] to-transparent">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-bold uppercase tracking-wider shrink-0">
+                        v60
+                    </span>
+                    <div class="truncate text-xs sm:text-sm">
+                        <span class="font-bold text-white mr-2" data-i18n="v60_new">НОВОЕ ОБНОВЛЕНИЕ v60.</span>
+                        <span class="text-gray-400 hidden sm:inline" data-i18n="v60_new_desc">НАЖМИТЕ ЧТОБЫ УЗНАТЬ ПОДРОБНЕЕ ОБ ИЗМЕНЕНИЯХ</span>
+                    </div>
+                </div>
+                <div class="w-7 h-7 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-gray-300 group-open:rotate-180 transition-transform duration-200 shrink-0">
+                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                </div>
+            </summary>
+
+            <div class="p-4 sm:p-5 border-t border-white/[0.06] bg-[#0E1119]/90 space-y-5 text-sm max-h-[70vh] overflow-y-auto">
+                
+                <!-- 1 -->
+                <div class="space-y-2.5">
+                    <h4 class="font-bold text-white flex items-center gap-2 text-sm">
+                        <i class="fa-solid fa-layer-group text-indigo-400"></i>
+                        <span data-i18n="v60_new_stage">Изменение интерфейса</span>
+                    </h4>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        <span data-i18n="v60_new_stage_desc">Теперь этапы в подземельях называются</span> <strong class="text-amber-400">Stage</strong>.
+                        <span class="text-gray-400 ml-1" data-i18n="v60_new_before">Раньше:</span> <span class="line-through text-rose-400/80">Normal 1-1</span>
+                        <span class="mx-1 text-gray-500">➔</span>
+                        <span class="text-gray-400" data-i18n="v60_new_after">Теперь:</span> <span class="text-emerald-400 font-semibold">Normal Stage 1</span>.<br>
+                        <span class="text-gray-400" data-i18n="v60_new_stage_affect">Изменения действуют на: основное подземелье, Dragon's Hoard, Zombie Outbreak, Cultist Ritual, Celestial Ascent и ивент Time Warp.</span>
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="space-y-1">
+                            <span class="text-[11px] text-rose-400 font-semibold uppercase tracking-wider block" data-i18n="v60_new_before">Было</span>
+                            <div class="bg-[#131620] border border-white/10 rounded-xl overflow-hidden">
+                                <img src="assets/images/update12.png" alt="Интерфейс до обновления" class="w-full h-auto object-cover hidden" onload="this.classList.remove('hidden')">
+                            </div>
                         </div>
                         <div class="space-y-1">
-                            <h4 class="text-base font-bold text-white group-hover:text-sky-400 transition-colors" data-i18n="index_calc_stat_title">
+                            <span class="text-[11px] text-emerald-400 font-semibold uppercase tracking-wider block" data-i18n="v60_new_after">Стало</span>
+                            <div class="bg-[#131620] border border-emerald-500/20 rounded-xl overflow-hidden">
+                                <img src="assets/images/Update1.png" alt="Интерфейс после обновления" class="w-full h-auto object-cover hidden" onload="this.classList.remove('hidden')">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="h-px bg-white/[0.06]"></div>
+
+                <!-- 2 -->
+                <div class="space-y-2.5">
+                    <h4 class="font-bold text-white flex items-center gap-2 text-sm">
+                        <i class="fa-solid fa-scroll text-amber-400"></i>
+                        <span data-i18n="v60_new_pass">Изменён вид Battle Pass</span>
+                    </h4>
+                    <p class="text-xs text-gray-300 leading-relaxed" data-i18n="v60_new_pass_desc">
+                        Раньше чтобы прокрутить награды нужно было свайпать снизу вверх. Теперь навигация осуществляется слева направо.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="space-y-1">
+                            <span class="text-[11px] text-rose-400 font-semibold uppercase tracking-wider block" data-i18n="v60_new_before">Было (Вертикально)</span>
+                            <div class="bg-[#131620] border border-white/10 rounded-xl overflow-hidden">
+                                <img src="assets/images/update22.png" alt="Battle Pass до" class="w-full h-auto object-cover hidden" onload="this.classList.remove('hidden')">
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-[11px] text-emerald-400 font-semibold uppercase tracking-wider block" data-i18n="v60_new_after">Стало (Горизонтально)</span>
+                            <div class="bg-[#131620] border border-emerald-500/20 rounded-xl overflow-hidden">
+                                <img src="assets/images/update2.png" alt="Battle Pass после" class="w-full h-auto object-cover hidden" onload="this.classList.remove('hidden')">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="h-px bg-white/[0.06]"></div>
+
+                <!-- 3 -->
+                <div class="space-y-2.5">
+                    <h4 class="font-bold text-white flex items-center gap-2 text-sm">
+                        <i class="fa-solid fa-boxes-packing text-rose-400"></i>
+                        <span data-i18n="v60_new_equip">Изменён выбор предметов</span>
+                    </h4>
+                    <p class="text-xs text-gray-300 leading-relaxed" data-i18n="v60_new_equip_desc">
+                        Раньше имелась возможность выбирать между предметами и самому решать какой продавать. В новом обновлении ручного выбора нет — предмет продается автоматически.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="space-y-1">
+                            <span class="text-[11px] text-rose-400 font-semibold uppercase tracking-wider block" data-i18n="v60_new_before">Было (Ручной выбор)</span>
+                            <div class="bg-[#131620] border border-white/10 rounded-xl overflow-hidden">
+                                <img src="assets/images/update32.png" alt="Выбор предметов до" class="w-full h-auto object-cover hidden" onload="this.classList.remove('hidden')">
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-[11px] text-emerald-400 font-semibold uppercase tracking-wider block" data-i18n="v60_new_after">Стало (Авто-продажа)</span>
+                            <div class="bg-[#131620] border border-emerald-500/20 rounded-xl overflow-hidden">
+                                <img src="assets/images/update3.png" alt="Выбор предметов после" class="w-full h-auto object-cover hidden" onload="this.classList.remove('hidden')">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="h-px bg-white/[0.06]"></div>
+
+                <!-- 4 -->
+                <div class="space-y-2.5">
+                    <h4 class="font-bold text-white flex items-center gap-2 text-sm">
+                        <i class="fa-solid fa-table text-purple-400"></i>
+                        <span data-i18n="v60_new_arrows">Стрелки в Rarity Table</span>
+                    </h4>
+                    <p class="text-xs text-gray-300 leading-relaxed" data-i18n="v60_new_arrows_desc">
+                        В таблицу редкости добавлена удобная навигация стрелками — теперь можно легко просмотреть шансы дропов для уровней от 1 до 200 (опыт и гемы показываются только для текущего уровня).
+                    </p>
+                    <div class="max-w-md bg-[#131620] border border-purple-500/20 rounded-xl overflow-hidden">
+                        <img src="assets/images/update5.png" alt="Таблица Rarity Table" class="w-full h-auto object-cover hidden" onload="this.classList.remove('hidden')">
+                    </div>
+                </div>
+
+                <div class="h-px bg-white/[0.06]"></div>
+
+                <!-- 5 -->
+                <div class="space-y-2.5">
+                    <h4 class="font-bold text-white flex items-center gap-2 text-sm">
+                        <i class="fa-solid fa-bolt text-yellow-400"></i>
+                        <span data-i18n="v60_new_power">Эффект получения общей силы</span>
+                    </h4>
+                    <p class="text-xs text-gray-300 leading-relaxed" data-i18n="v60_new_power_desc">
+                        При повышении вашего показателя общей силы под никнеймом появляется специальный анимационный эффект.
+                    </p>
+                    <div class="max-w-md bg-[#131620] border border-yellow-500/20 rounded-xl overflow-hidden">
+                        <img src="assets/images/update9.gif" alt="Эффект прироста общей силы" class="w-full h-auto object-cover hidden" onload="this.classList.remove('hidden')">
+                    </div>
+                </div>
+
+                <div class="h-px bg-white/[0.06]"></div>
+
+                <!-- 6 -->
+                <div class="space-y-2.5">
+                    <h4 class="font-bold text-white flex items-center gap-2 text-sm">
+                        <i class="fa-solid fa-filter text-amber-400"></i>
+                        <span data-i18n="v60_new_auto">Изменён вид Auto-Loot</span>
+                    </h4>
+                    <p class="text-xs text-gray-300 leading-relaxed" data-i18n="v60_new_auto_desc">
+                        Раньше окошко автолута выглядело компактно. Теперь выбор редкости оформлен как панельки, а выбор количества коробок за раз — как ползунок.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="space-y-1">
+                            <span class="text-[11px] text-rose-400 font-semibold uppercase tracking-wider block" data-i18n="v60_new_before">Было (Компактно)</span>
+                            <div class="bg-[#131620] border border-white/10 rounded-xl overflow-hidden">
+                                <img src="assets/images/update6.png" alt="Auto-Loot до" class="w-full h-auto object-cover hidden" onload="this.classList.remove('hidden')">
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-[11px] text-emerald-400 font-semibold uppercase tracking-wider block" data-i18n="v60_new_after">Стало (Панельки)</span>
+                            <div class="bg-[#131620] border border-emerald-500/20 rounded-xl overflow-hidden">
+                                <img src="assets/images/update51.png" alt="Auto-Loot после" class="w-full h-auto object-cover hidden" onload="this.classList.remove('hidden')">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </details>
+
+        <!-- Категории и поисковик -->
+        <div class="rounded-2xl bg-[#131620]/90 border border-white/[0.07] p-3 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+            
+            <!-- Категории -->
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+                <button type="button" onclick="setCategoryFilter('all')" data-cat-btn="all"
+                        class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition-all bg-indigo-500 text-white shadow-sm shadow-indigo-500/25 shrink-0">
+                    Все
+                </button>
+                <button type="button" onclick="setCategoryFilter('calc')" data-cat-btn="calc"
+                        class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition-all text-gray-400 hover:text-white hover:bg-white/[0.05] shrink-0">
+                    <i class="fa-solid fa-calculator mr-1.5 text-indigo-400"></i>
+                    <span data-i18n="index_category_calc">Калькуляторы</span>
+                </button>
+                <button type="button" onclick="setCategoryFilter('guides')" data-cat-btn="guides"
+                        class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition-all text-gray-400 hover:text-white hover:bg-white/[0.05] shrink-0">
+                    <i class="fa-solid fa-book-open mr-1.5 text-cyan-400"></i>
+                    <span data-i18n="index_category_guides">Гайды и База знаний</span>
+                </button>
+                <button type="button" onclick="setCategoryFilter('dev')" data-cat-btn="dev"
+                        class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition-all text-gray-400 hover:text-white hover:bg-white/[0.05] shrink-0">
+                    <i class="fa-solid fa-flask mr-1.5 text-slate-400"></i>
+                    <span data-i18n="index_category_ud">В разработке</span>
+                </button>
+            </div>
+
+            <!-- Поисковик -->
+            <div class="relative flex items-center md:w-80 lg:w-96">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-gray-400 text-xs"></i>
+                <input type="text" id="siteSearch" oninput="applyFilters()" data-i18n="index_searchbar" placeholder="Поиск по калькуляторам и гайдам..."
+                       class="w-full pl-9 pr-10 py-2 bg-[#0B0D13] border border-white/[0.08] rounded-xl text-xs text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500/70 focus:ring-1 focus:ring-indigo-500/40 transition-all">
+                <kbd id="searchShortcut" class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-gray-500 bg-white/[0.04] border border-white/[0.08] rounded absolute right-2.5 pointer-events-none">/</kbd>
+                <button id="clearSearch" onclick="clearSearchInput()" class="hidden absolute right-2.5 text-gray-400 hover:text-white text-xs p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Поисковик - Пусто -->
+        <div id="emptySearchState" class="hidden text-center py-12 px-4 rounded-2xl bg-[#131620]/60 border border-dashed border-white/10">
+            <div class="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/[0.07] flex items-center justify-center text-gray-400 mx-auto mb-3">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <p class="text-sm font-semibold text-gray-200">Ничего не найдено</p>
+            <p class="text-xs text-gray-400 mt-1">Попробуйте другой запрос или переключите вкладку.</p>
+        </div>
+
+        <!-- КАТЕГОРИЯ 1: КАЛЬКУЛЯТОРЫ -->
+        <section class="searchable-section space-y-3.5" data-category="calc">
+            <div class="flex items-center gap-3">
+                <h3 class="text-lg sm:text-xl font-bold text-white tracking-tight flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 text-xs">
+                        <i class="fa-solid fa-calculator"></i>
+                    </span>
+                    <span data-i18n="index_category_calc">Калькуляторы</span>
+                </h3>
+                <div class="h-px flex-1 bg-white/[0.06]"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <!-- Статы -->
+                <a href="calcs/statcalc.html" data-keywords="stats statistics calculator калькулятор статов характеристики персонажа шмот эквип бонусы"
+                   class="hub-card searchable-card p-4 flex flex-col justify-between gap-3 group">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/25 flex items-center justify-center text-sky-400 text-base shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-calculator"></i>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-white group-hover:text-sky-400 transition-colors" data-i18n="index_calc_stat_title">
                                 Калькулятор Статов
                             </h4>
-                            <p class="text-xs text-gray-400 font-body" data-i18n="index_calc_stat_desc">
-                                Расчёт характеристик персонажа, бонусов снаряжения, питомцев и итоговых показателей.
-                            </p>
                         </div>
-                        <div class="pt-2 flex items-center justify-between border-t border-white/5 text-xs text-sky-400 font-semibold">
-                            <span data-i18n="index_open_calc">Открыть калькулятор</span>
-                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                        </div>
-                    </a>
-                    <!-- Capes -->
-                    <a href="calcs/crowncalc.html" data-keywords="crowns crown cape cloak capes cloaks clan clans point points war summon drop calc calcs calculator корона короны плащ плащи клан клановые очки калькулятор призыв" class="pet-card searchable-card p-5 space-y-4 cursor-pointer group block">
-                        <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 text-xl group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-crown"></i>
-                        </div>
-                        <div class="space-y-1">
-                            <h4 class="text-base font-bold text-white group-hover:text-indigo-400 transition-colors" data-i18n="index_calc_crown_title">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-gray-500 group-hover:text-sky-400 transition-colors mt-1"></i>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed" data-i18n="index_calc_stat_desc">
+                        Расчёт характеристик персонажа, бонусов снаряжения, питомцев и итоговых показателей.
+                    </p>
+                </a>
+
+                <!-- Плащи -->
+                <a href="calcs/crowncalc.html" data-keywords="crowns crown cape cloak capes cloaks clan clans point points war summon drop calc calcs calculator корона короны плащ плащи клан клановые очки калькулятор призыв"
+                   class="hub-card searchable-card p-4 flex flex-col justify-between gap-3 group">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center text-indigo-400 text-base shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-crown"></i>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-white group-hover:text-indigo-400 transition-colors" data-i18n="index_calc_crown_title">
                                 Калькулятор Корон
                             </h4>
-                            <p class="text-xs text-gray-400 font-body" data-i18n="index_calc_crown_desc">
-                                Расчёт клановых очков, затрат корон, уровней призыва и вероятностей редких плащей.
-                            </p>
                         </div>
-                        <div class="pt-2 flex items-center justify-between border-t border-white/5 text-xs text-indigo-400 font-semibold">
-                            <span data-i18n="index_open_calc">Открыть калькулятор</span>
-                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                        </div>
-                    </a>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-gray-500 group-hover:text-indigo-400 transition-colors mt-1"></i>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed" data-i18n="index_calc_crown_desc">
+                        Расчёт клановых очков, затрат корон, уровней призыва и вероятностей редких плащей.
+                    </p>
+                </a>
 
-                    <!-- Pets -->
-                    <a href="calcs/bonecalc.html" data-keywords="bones bone pets pet companion companions clan clans war point points calc calcs calculator summon drop кости кость петомцы питомцы компаньоны клан клановые очки калькулятор призыв дроп" class="pet-card searchable-card p-5 space-y-4 cursor-pointer group block">
-                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-xl group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-bone"></i>
-                        </div>
-                        <div class="space-y-1">
-                            <h4 class="text-base font-bold text-white group-hover:text-emerald-400 transition-colors" data-i18n="index_calc_bone_title">
+                <!-- Питомцы -->
+                <a href="calcs/bonecalc.html" data-keywords="bones bone pets pet companion companions clan clans war point points calc calcs calculator summon drop кости кость петомцы питомцы компаньоны клан клановые очки калькулятор призыв дроп"
+                   class="hub-card searchable-card p-4 flex flex-col justify-between gap-3 group">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400 text-base shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-bone"></i>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-white group-hover:text-emerald-400 transition-colors" data-i18n="index_calc_bone_title">
                                 Калькулятор Костей
                             </h4>
-                            <p class="text-xs text-gray-400 font-body" data-i18n="index_calc_bone_desc">
-                                Расчёт клановых очков, затрат костей, уровень призыва и вероятность выпадений.
-                            </p>
                         </div>
-                        <div class="pt-2 flex items-center justify-between border-t border-white/5 text-xs text-emerald-400 font-semibold">
-                            <span data-i18n="index_open_calc">Открыть калькулятор</span>
-                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                        </div>
-                    </a>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-gray-500 group-hover:text-emerald-400 transition-colors mt-1"></i>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed" data-i18n="index_calc_bone_desc">
+                        Расчёт клановых очков, затрат костей, уровень призыва и вероятностей выпадения.
+                    </p>
+                </a>
 
-                    <!-- Boxes -->
-                    <a href="calcs/boxcalc.html" data-keywords="box boxes boxs chest drop gear summon clan clans war point points calc calcs calculator коробки сундук сундуки клан клановые очки калькулятор сундучки дроп" class="pet-card searchable-card p-5 space-y-4 cursor-pointer group block">
-                        <div class="w-12 h-12 rounded-xl bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center text-yellow-400 text-xl group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-box"></i>
-                        </div>
-                        <div class="space-y-1">
-                            <h4 class="text-base font-bold text-white group-hover:text-yellow-400 transition-colors" data-i18n="index_calc_box_title">
+                <!-- Коробки -->
+                <a href="calcs/boxcalc.html" data-keywords="box boxes boxs chest drop gear summon clan clans war point points calc calcs calculator коробки сундук сундуки клан клановые очки калькулятор сундучки дроп"
+                   class="hub-card searchable-card p-4 flex flex-col justify-between gap-3 group">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-400 text-base shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-box"></i>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-white group-hover:text-amber-400 transition-colors" data-i18n="index_calc_box_title">
                                 Калькулятор Коробок
                             </h4>
-                            <p class="text-xs text-gray-400 font-body" data-i18n="index_calc_box_desc">
-                                Расчёт клановых очков, затрат коробок, примерные дропы.
-                            </p>
                         </div>
-                        <div class="pt-2 flex items-center justify-between border-t border-white/5 text-xs text-yellow-200 font-semibold">
-                            <span data-i18n="index_open_calc">Открыть калькулятор</span>
-                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                        </div>
-                    </a>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-gray-500 group-hover:text-amber-400 transition-colors mt-1"></i>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed" data-i18n="index_calc_box_desc">
+                        Расчёт клановых очков, затрат коробок и примерных дропов.
+                    </p>
+                </a>
 
-                    <!-- Relics -->
-                    <a href="calcs/reliccalc.html" data-keywords="relic relics calc calcs calculator flasks flask blood vessels vessel craft synthesis reliccalc реликвия реликвии колба колбы калькулятор крафт реликвий кровь руны руна rune runes" class="pet-card searchable-card p-5 space-y-4 cursor-pointer group block">
-                        <div class="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 text-xl group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-vial"></i>
-                        </div>
-                        <div class="space-y-1">
-                            <h4 class="text-base font-bold text-white group-hover:text-rose-400 transition-colors" data-i18n="index_calc_relic_title">
+                <!-- Руны -->
+                <a href="calcs/reliccalc.html" data-keywords="relic relics calc calcs calculator flasks flask blood vessels vessel craft synthesis reliccalc реликвия реликвии колба колбы калькулятор крафт реликвий кровь руны руна rune runes"
+                   class="hub-card searchable-card p-4 flex flex-col justify-between gap-3 group">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/25 flex items-center justify-center text-rose-400 text-base shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-vial"></i>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-white group-hover:text-rose-400 transition-colors" data-i18n="index_calc_relic_title">
                                 Калькулятор Реликвий
                             </h4>
-                            <p class="text-xs text-gray-400 font-body" data-i18n="index_calc_relic_desc">
-                                Расчёт затрат кровавых колб, уровня призыва, прогноза дропа и калькулятор потребности реликвий.
-                            </p>
                         </div>
-                        <div class="pt-2 flex items-center justify-between border-t border-white/5 text-xs text-rose-300 font-semibold">
-                            <span data-i18n="index_open_calc">Открыть калькулятор</span>
-                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                        </div>
-                    </a>
-
-                </div>
-            </section>
-
-            <!-- CATEGORY 2: GUIDES & KNOWLEDGE BASE -->
-            <section class="searchable-section">
-                <div class="flex items-center gap-3 my-4">
-                    <div class="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 text-sm">
-                        <i class="fa-solid fa-book-open"></i>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-gray-500 group-hover:text-rose-400 transition-colors mt-1"></i>
                     </div>
-                    <h3 class="text-[30px]  font-bold text-white tracking-wide" data-i18n="index_category_guides">Гайды и База знаний</h3>
-                    <div class="h-[1px] flex-1 bg-gradient-to-r from-white/10 to-transparent"></div>
-                </div>
+                    <p class="text-xs text-gray-400 leading-relaxed" data-i18n="index_calc_relic_desc">
+                        Расчёт затрат кровавых колб, уровня призыва, прогноза дропа и потребности реликвий.
+                    </p>
+                </a>
+            </div>
+        </section>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    <!-- Guides Card -->
-                    <a href="guides/tables.html" data-keywords="stats, statistics drops drop chance chances upgrade upgrading gear gears guide статистика таблицы дропы шансы гайд прокачка сборки гайды новичкам" class="pet-card searchable-card p-5 space-y-4 cursor-pointer group block">
-                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 text-xl group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-chart-pie"></i>
-                        </div>
-                        <div class="space-y-1">
-                            <h4 class="text-base font-bold text-white group-hover:text-blue-400 transition-colors" data-i18n="index_guide_tables_title">
+        <!-- КАТЕГОРИЯ 2: ГАЙДЫ -->
+        <section class="searchable-section space-y-3.5" data-category="guides">
+            <div class="flex items-center gap-3">
+                <h3 class="text-lg sm:text-xl font-bold text-white tracking-tight flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xs">
+                        <i class="fa-solid fa-book-open"></i>
+                    </span>
+                    <span data-i18n="index_category_guides">Гайды и База знаний</span>
+                </h3>
+                <div class="h-px flex-1 bg-white/[0.06]"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <!-- Таблицы -->
+                <a href="guides/tables.html" data-keywords="stats statistics drops drop chance chances upgrade upgrading gear gears guide статистика таблицы дропы шансы гайд прокачка сборки гайды новичкам"
+                   class="hub-card searchable-card p-4 flex flex-col justify-between gap-3 group">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/25 flex items-center justify-center text-blue-400 text-base shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-chart-pie"></i>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-white group-hover:text-blue-400 transition-colors" data-i18n="index_guide_tables_title">
                                 Статистика, Таблицы и Дропы (Шансы)
                             </h4>
-                            <p class="text-xs text-gray-400 font-body" data-i18n="index_guide_tables_desc">
-                                Таблицы, советы по прокачке, сборки и лайфхаки для новичков и опытных игроков.
-                            </p>
                         </div>
-                        <div class="pt-2 flex items-center justify-between border-t border-white/5 text-xs text-blue-200 font-semibold">
-                            <span data-i18n="index_guide_tables_button">Открыть таблицы</span>
-                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                        </div>
-                    </a>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-gray-500 group-hover:text-blue-400 transition-colors mt-1"></i>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed" data-i18n="index_guide_tables_desc">
+                        Таблицы, советы по прокачке, сборки и лайфхаки для новичков и опытных игроков.
+                    </p>
+                </a>
 
-                    <!-- Friends & Co-Op -->
-                    <a href="guides/friends.html" data-keywords="friend friends coop cooperative group command party multiplayer друзья кооп кооператив группа команда пати мультиплеер" class="pet-card searchable-card p-5 space-y-4 cursor-pointer group block">
-                        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 text-xl group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-users"></i>
-                        </div>
-                        <div class="space-y-1">
-                            <h4 class="text-base font-bold text-white group-hover:text-cyan-400 transition-colors" data-i18n="index_guide_friends_title">
+                <!-- Друзья и КООП -->
+                <a href="guides/friends.html" data-keywords="friend friends coop cooperative group command party multiplayer друзья кооп кооператив группа команда пати мультиплеер"
+                   class="hub-card searchable-card p-4 flex flex-col justify-between gap-3 group">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/25 flex items-center justify-center text-cyan-400 text-base shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-white group-hover:text-cyan-400 transition-colors" data-i18n="index_guide_friends_title">
                                 Друзья и Co-Op
                             </h4>
-                            <p class="text-xs text-gray-400 font-body" data-i18n="index_guide_friends_desc">
-                                Кооперативные режимы, система друзей, взаимодействия и подбор команды.
-                            </p>
                         </div>
-                        <div class="pt-2 flex items-center justify-between border-t border-white/5 text-xs text-cyan-200 font-semibold">
-                            <span data-i18n="index_guide_friends_button">Найти друзей</span>
-                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                        </div>
-                    </a>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-gray-500 group-hover:text-cyan-400 transition-colors mt-1"></i>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed" data-i18n="index_guide_friends_desc">
+                        Кооперативные режимы, система друзей, взаимодействия и подбор команды.
+                    </p>
+                </a>
 
-                    <!-- Mine & Wings -->
-                    <a href="guides/mine.html" data-keywords="mine wings ore ores wing resources mining digging pickaxe pickaxes drill drills шахта крылья руда ресурсы копание крылышки кирки" class="pet-card searchable-card p-5 space-y-4 group block">
-                        <div class="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400 text-xl group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-feather-pointed"></i>
-                        </div>
-                        <div class="space-y-1">
-                            <h4 class="text-base font-bold text-white group-hover:text-orange-400 transition-colors" data-i18n="index_guide_mine_title">
+                <!-- Шахта и Крылья -->
+                <a href="guides/mine.html" data-keywords="mine wings ore ores wing resources mining digging pickaxe pickaxes drill drills шахта крылья руда ресурсы копание крылышки кирки"
+                   class="hub-card searchable-card p-4 flex flex-col justify-between gap-3 group">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-orange-500/15 border border-orange-500/25 flex items-center justify-center text-orange-400 text-base shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-feather-pointed"></i>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-white group-hover:text-orange-400 transition-colors" data-i18n="index_guide_mine_title">
                                 Шахта и Крылья
                             </h4>
-                            <p class="text-xs text-gray-400 font-body" data-i18n="index_guide_mine_desc">
-                                Прокачка шахты, добыча ресурсов, система крыльев и их улучшения.
-                            </p>
                         </div>
-                        <div class="pt-2 flex items-center justify-between border-t border-white/5 text-xs text-orange-400 font-semibold">
-                            <span data-i18n="index_guide_mine_button">Покопаться в шахте</span>
-                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                        </div>
-                    </a>
-                    
-                    <!-- Dungeons & Events -->
-                    <a href="guides/events.html" data-keywords="events dungeon dungeons boss bosses pvp coop dragon zombie cultist ивенты эвенты подземелья данж боссы события данжи" class="pet-card searchable-card p-5 space-y-4 group block">
-                        <div class="w-12 h-12 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400 text-xl group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-dragon"></i>
-                        </div>
-                        <div class="space-y-1">
-                            <h4 class="text-base font-bold text-white group-hover:text-teal-400 transition-colors" data-i18n="index_guide_events_title">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-gray-500 group-hover:text-orange-400 transition-colors mt-1"></i>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed" data-i18n="index_guide_mine_desc">
+                        Прокачка шахты, добыча ресурсов, система крыльев и их улучшения.
+                    </p>
+                </a>
+
+                <!-- Подземелья и Эвенты -->
+                <a href="guides/events.html" data-keywords="events dungeon dungeons boss bosses pvp coop dragon zombie cultist ивенты эвенты подземелья данж боссы события данжи"
+                   class="hub-card searchable-card p-4 flex flex-col justify-between gap-3 group">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-teal-500/15 border border-teal-500/25 flex items-center justify-center text-teal-400 text-base shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-dragon"></i>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-white group-hover:text-teal-400 transition-colors" data-i18n="index_guide_events_title">
                                 Эвенты и Подземелья
                             </h4>
-                            <p class="text-xs text-gray-400 font-body" data-i18n="index_guide_events_desc">
-                                Подробная информация про эвенты и подземелье. Стратегии и гайды.
-                            </p>
                         </div>
-                        <div class="pt-2 flex items-center justify-between border-t border-white/5 text-xs text-teal-400 font-semibold">
-                            <span data-i18n="index_guide_events_button">Спуститься в подземелье</span>
-                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                        </div>
-                    </a>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-gray-500 group-hover:text-teal-400 transition-colors mt-1"></i>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed" data-i18n="index_guide_events_desc">
+                        Подробная информация про эвенты и подземелья. Стратегии и гайды.
+                    </p>
+                </a>
 
-                    <!-- Codes -->
-                    <a href="https://youtu.be/dQw4w9WgXcQ" data-keywords="code codes redeem free gift gifts bonus bonuses коды промокоды промо халява подарки бонусы" class="pet-card searchable-card p-5 space-y-4 cursor-pointer group block">
-                        <div class="w-12 h-12 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-pink-400 text-xl group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-gift"></i>
-                        </div>
-                        <div class="space-y-1">
-                            <h4 class="text-base font-bold text-white group-hover:text-pink-400 transition-colors" data-i18n="index_guide_codes_title">
+                <!-- Коды?!?!?! -->
+                <a href="https://youtu.be/dQw4w9WgXcQ" data-keywords="code codes redeem free gift gifts bonus bonuses коды промокоды промо халява подарки бонусы"
+                   class="hub-card searchable-card p-4 flex flex-col justify-between gap-3 group">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-pink-500/15 border border-pink-500/25 flex items-center justify-center text-pink-400 text-base shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-gift"></i>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-white group-hover:text-pink-400 transition-colors" data-i18n="index_guide_codes_title">
                                 Коды
                             </h4>
-                            <p class="text-xs text-gray-400 font-body" data-i18n="index_guide_codes_desc">
-                                Redeem Codes! Получите немалые награды за ввод кодов!.
-                            </p>
                         </div>
-                        <div class="pt-2 flex items-center justify-between border-t border-white/5 text-xs text-pink-300 font-semibold">
-                            <span data-i18n="index_guide_codes_button">Просмотреть список кодов</span>
-                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                        </div>
-                    </a>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-gray-500 group-hover:text-pink-400 transition-colors mt-1"></i>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed" data-i18n="index_guide_codes_desc">
+                        Redeem Codes! Получите немалые награды за ввод кодов!
+                    </p>
+                </a>
 
-                    <!-- Clans -->
-                    <a href="guides/clans.html" data-keywords="clan clans top war wars point points guild guilds клан кланы топ рейтинг гильдии клановые очки" class="pet-card searchable-card p-5 space-y-4 opacity-85 group block">
-                        <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 text-xl group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <div class="space-y-1">
-                            <h4 class="text-base font-bold text-white group-hover:text-red-400 transition-colors" data-i18n="index_guide_clans_title">
+                <!-- Кланы -->
+                <a href="guides/clans.html" data-keywords="clan clans top war wars point points guild guilds клан кланы топ рейтинг гильдии клановые очки"
+                   class="hub-card searchable-card p-4 flex flex-col justify-between gap-3 group">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-red-500/15 border border-red-500/25 flex items-center justify-center text-red-400 text-base shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-white group-hover:text-red-400 transition-colors" data-i18n="index_guide_clans_title">
                                 Кланы
                             </h4>
-                            <p class="text-xs text-gray-400 font-body" data-i18n="index_guide_clans_desc">
-                                О кланах, рейтинги и тиры, статус Чемпиона, Клановых Войны и награды.
-                            </p>
                         </div>
-                        <div class="pt-2 flex items-center justify-between border-t border-white/5 text-xs text-red-400 font-semibold">
-                            <span data-i18n="index_guide_clans_button">Вступить в клан</span>
-                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                        </div>
-                    </a>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-gray-500 group-hover:text-red-400 transition-colors mt-1"></i>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed" data-i18n="index_guide_clans_desc">
+                        О кланах, рейтинги и тиры, статус Чемпиона, Клановые Войны и награды.
+                    </p>
+                </a>
 
-                    <!-- Relics -->
-                    <a href="guides/relics.html" data-keywords="relic relics runes enchanting enchantment ench blood Vessel vessels cultist ritual реликвия реликвии руны руна Зачарование Зачарования кровь колба колбы кровавая колба" class="pet-card searchable-card p-5 space-y-4 opacity-85 group block">
-                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 text-xl group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i>
-                        </div>
-                        <div class="space-y-1">
-                            <h4 class="text-base font-bold text-white group-hover:text-purple-400 transition-colors" data-i18n="index_guide_relics_title">
+                <!-- Руны -->
+                <a href="guides/relics.html" data-keywords="relic relics runes enchanting enchantment ench blood Vessel vessels cultist ritual реликвия реликвии руны руна Зачарование Зачарования кровь колба колбы кровавая колба"
+                   class="hub-card searchable-card p-4 flex flex-col justify-between gap-3 group">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/25 flex items-center justify-center text-purple-400 text-base shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-white group-hover:text-purple-400 transition-colors" data-i18n="index_guide_relics_title">
                                 Реликвии
                             </h4>
-                            <p class="text-xs text-gray-400 font-body" data-i18n="index_guide_relics_desc">
-                                Гайд по реликвиям, Кровавые Кольы, Зачарованию, Проценту усиление и Совету по сбору.
-                            </p>
                         </div>
-                        <div class="pt-2 flex items-center justify-between border-t border-white/5 text-xs text-purple-200 font-semibold">
-                            <span data-i18n="index_guide_relics_button">Зачароваться</span>
-                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                        </div>
-                    </a>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-gray-500 group-hover:text-purple-400 transition-colors mt-1"></i>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed" data-i18n="index_guide_relics_desc">
+                        Гайд по реликвиям, Кровавым Колбам, Зачарованию, проценту усиления и советы по сбору.
+                    </p>
+                </a>
 
-                    <!-- Shop & Offers -->
-                    <a href="guides/shop.html" class="pet-card searchable-card p-5 space-y-4 opacity-85 group block" data-keywords="магазин шоп гемы кристаллы цены предложения паки подписка">
-                        <div class="w-12 h-12 rounded-xl bg-fuchsia-500/10 border border-fuchsia-500/20 flex items-center justify-center text-fuchsia-400 text-xl group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-store"></i>
-                        </div>
-                        <div class="space-y-1">
-                            <h4 class="text-base font-bold text-white group-hover:text-fuchsia-400 transition-colors" data-i18n="index_guide_shop_title">
+                <!-- Магаз -->
+                <a href="guides/shop.html" data-keywords="магазин шоп гемы кристаллы цены предложения паки подписка"
+                   class="hub-card searchable-card p-4 flex flex-col justify-between gap-3 group">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-fuchsia-500/15 border border-fuchsia-500/25 flex items-center justify-center text-fuchsia-400 text-base shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-store"></i>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-white group-hover:text-fuchsia-400 transition-colors" data-i18n="index_guide_shop_title">
                                 Магазин и предложения
                             </h4>
-                            <p class="text-xs text-gray-400 font-body" data-i18n="index_guide_shop_desc">
-                                Информация о магазине и предложениях. Цены, наборы, Membership, товары за гемы.
-                            </p>
                         </div>
-                        <div class="pt-2 flex items-center justify-between border-t border-white/5 text-xs text-fuchsia-400 font-semibold">
-                            <span data-i18n="index_guide_shop_button">Закупиться</span>
-                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                        </div>
-                    </a>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-gray-500 group-hover:text-fuchsia-400 transition-colors mt-1"></i>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed" data-i18n="index_guide_shop_desc">
+                        Информация о магазине и предложениях. Цены, наборы, Membership, товары за гемы.
+                    </p>
+                </a>
+            </div>
+        </section>
 
-                </div>                
-            </section>
-
-            <!-- CATEGORY 3: COMING SOON / IN DEVELOPMENT -->
-            <section class="searchable-section">
-                <div class="flex items-center gap-3 my-4">
-                    <div class="w-8 h-8 rounded-lg bg-slate-500/10 border border-slate-500/20 flex items-center justify-center text-slate-400 text-sm">
+        <!-- КАТЕГОРИЯ 3: В РАЗРАБОТКЕ (бесполезная хуета) -->
+        <section class="searchable-section space-y-3.5" data-category="dev">
+            <div class="flex items-center gap-3">
+                <h3 class="text-lg sm:text-xl font-bold text-white tracking-tight flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-slate-500/15 border border-slate-500/30 flex items-center justify-center text-slate-400 text-xs">
                         <i class="fa-solid fa-flask"></i>
+                    </span>
+                    <span data-i18n="index_category_ud">В разработке</span>
+                </h3>
+                <div class="h-px flex-1 bg-white/[0.06]"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <!-- Плащи и короны -->
+                <div class="searchable-card p-4 rounded-2xl bg-[#131620]/50 border border-dashed border-white/[0.08] flex flex-col justify-between gap-3 opacity-75 select-none"
+                     data-keywords="плащи плащ корона короны плащи свойства">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-slate-400 text-base shrink-0">
+                                <i class="fa-solid fa-vest-patches"></i>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-gray-200">Плащи и короны</h4>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-md bg-white/[0.04] text-[10px] font-semibold text-slate-400 shrink-0">Скоро</span>
                     </div>
-                    <h3 class="text-lg font-bold text-white tracking-wide" data-i18n="index_category_ud">В разработке</h3>
-                    <div class="h-[1px] flex-1 bg-gradient-to-r from-white/10 to-transparent"></div>
+                    <p class="text-xs text-gray-500 leading-relaxed">
+                        База данных плащей, их свойства, типы и стоимость улучшения.
+                    </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-
-                    <!-- Capes & Crowns -->
-                    <div class="pet-card searchable-card p-5 space-y-4 opacity-85 group block" data-keywords="плащи плащ корона короны плащи свойства">
-                        <div class="w-12 h-12 rounded-xl bg-slate-500/10 border border-slate-500/20 flex items-center justify-center text-slate-400 text-xl">
-                            <i class="fa-solid fa-vest-patches"></i>
+                <!-- Кости и питомцы -->
+                <div class="searchable-card p-4 rounded-2xl bg-[#131620]/50 border border-dashed border-white/[0.08] flex flex-col justify-between gap-3 opacity-75 select-none"
+                     data-keywords="питомцы петомцы кости кость скиллы навыки эволюция компаньоны">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-slate-400 text-base shrink-0">
+                                <i class="fa-solid fa-paw"></i>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-gray-200">Питомцы и кости</h4>
                         </div>
-                        <div class="space-y-1">
-                            <h4 class="text-base font-bold text-white">
-                                Плащи и короны
-                            </h4>
-                            <p class="text-xs text-gray-400 font-body">
-                                База данных плащей, их свойства, типы и стоимость улучшения.
-                            </p>
-                        </div>
-                        <div class="pt-2 flex items-center justify-between border-t border-white/5 text-xs text-slate-400 font-semibold">
-                            <span>В разработке</span>
-                            <i class="fa-solid fa-clock"></i>
-                        </div>
+                        <span class="px-2 py-0.5 rounded-md bg-white/[0.04] text-[10px] font-semibold text-slate-400 shrink-0">Скоро</span>
                     </div>
-
-                    <!-- Pets & Bones -->
-                    <div class="pet-card searchable-card p-5 space-y-4 opacity-85 group block" data-keywords="питомцы петомцы кости кость скиллы навыки эволюция компаньоны">
-                        <div class="w-12 h-12 rounded-xl bg-slate-500/10 border border-slate-500/20 flex items-center justify-center text-slate-400 text-xl">
-                            <i class="fa-solid fa-paw"></i>
-                        </div>
-                        <div class="space-y-1">
-                            <h4 class="text-base font-bold text-white">
-                                Питомцы и кости
-                            </h4>
-                            <p class="text-xs text-gray-400 font-body">
-                                Информация о питомцах, их навыках, эволюции и стоимости прокачки костями.
-                            </p>
-                        </div>
-                        <div class="pt-2 flex items-center justify-between border-t border-white/5 text-xs text-slate-400 font-semibold">
-                            <span>В разработке</span>
-                            <i class="fa-solid fa-clock"></i>
-                        </div>
-                    </div>
-
-                    <!-- Auto-loot & Filters -->
-                    <div class="pet-card searchable-card p-5 space-y-4 opacity-85 group block" data-keywords="автолут фильтры сбор лут автосбор предметы">
-                        <div class="w-12 h-12 rounded-xl bg-slate-500/10 border border-slate-500/20 flex items-center justify-center text-slate-400 text-xl">
-                            <i class="fa-solid fa-filter"></i>
-                        </div>
-                        <div class="space-y-1">
-                            <h4 class="text-base font-bold text-white">
-                                Авто-лут и Фильтры
-                            </h4>
-                            <p class="text-xs text-gray-400 font-body">
-                                Настройка фильтров предметов и система автоматического сбора лута.
-                            </p>
-                        </div>
-                        <div class="pt-2 flex items-center justify-between border-t border-white/5 text-xs text-slate-400 font-semibold">
-                            <span>В разработке</span>
-                            <i class="fa-solid fa-clock"></i>
-                        </div>
-                    </div>
-
-                    <!-- Game Mechanics -->
-                    <div class="pet-card searchable-card p-5 space-y-4 opacity-85 group block" data-keywords="механики формулы шанс крит ивенты расписание клановые активности">
-                        <div class="w-12 h-12 rounded-xl bg-slate-500/10 border border-slate-500/20 flex items-center justify-center text-slate-400 text-xl">
-                            <i class="fa-solid fa-gears"></i>
-                        </div>
-                        <div class="space-y-1">
-                            <h4 class="text-base font-bold text-white">
-                                Игровые механики
-                            </h4>
-                            <p class="text-xs text-gray-400 font-body">
-                                Подробные формулы урона, вероятности шанс/крит, расписание ивентов и клановые активности.
-                            </p>
-                        </div>
-                        <div class="pt-2 flex items-center justify-between border-t border-white/5 text-xs text-slate-400 font-semibold">
-                            <span>В разработке</span>
-                            <i class="fa-solid fa-clock"></i>
-                        </div>
-                    </div>
+                    <p class="text-xs text-gray-500 leading-relaxed">
+                        Информация о питомцах, их навыках, эволюции и стоимости прокачки костями.
+                    </p>
                 </div>
-            </section>
-        </div>
+
+                <!-- Автолут и фильтры -->
+                <div class="searchable-card p-4 rounded-2xl bg-[#131620]/50 border border-dashed border-white/[0.08] flex flex-col justify-between gap-3 opacity-75 select-none"
+                     data-keywords="автолут фильтры сбор лут автосбор предметы">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-slate-400 text-base shrink-0">
+                                <i class="fa-solid fa-filter"></i>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-gray-200">Авто-лут и Фильтры</h4>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-md bg-white/[0.04] text-[10px] font-semibold text-slate-400 shrink-0">Скоро</span>
+                    </div>
+                    <p class="text-xs text-gray-500 leading-relaxed">
+                        Настройка фильтров предметов и система автоматического сбора лута.
+                    </p>
+                </div>
+
+                <!-- Механики игры -->
+                <div class="searchable-card p-4 rounded-2xl bg-[#131620]/50 border border-dashed border-white/[0.08] flex flex-col justify-between gap-3 opacity-75 select-none"
+                     data-keywords="механики формулы шанс крит ивенты расписание клановые активности">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-slate-400 text-base shrink-0">
+                                <i class="fa-solid fa-gears"></i>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-gray-200">Игровые механики</h4>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-md bg-white/[0.04] text-[10px] font-semibold text-slate-400 shrink-0">Скоро</span>
+                    </div>
+                    <p class="text-xs text-gray-500 leading-relaxed">
+                        Подробные формулы урона, вероятности шанс/крит, расписание ивентов и клановые активности.
+                    </p>
+                </div>
+            </div>
+        </section>
+
     </main>
 
-    <footer class="glass-panel border-t border-slate-800/80 py-8 mt-16">
-        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500 space-y-2">
-            <p class="text-[12px] text-slate-500" data-i18n="system_footer">Неофициальный справочник по игре. Данный сайт не связан с разработчиками или издателем игры. Все права на игру, её название, изображения и другие материалы принадлежат LAVA LABS OYUN YAZILIM VE PAZARLAMA ANONİM ŞİRKETİ. Данный сайт создан исключительно в информационных целях.</p>
+    <!-- Футер -->
+    <footer class="border-t border-white/[0.06] bg-[#090B10] py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500 leading-relaxed">
+            <p data-i18n="system_footer">Неофициальный справочник по игре. Данный сайт не связан с разработчиками или издателем игры. Все права на игру, её название, изображения и другие материалы принадлежат LAVA LABS OYUN YAZILIM VE PAZARLAMA ANONİM ŞİRKETİ. Данный сайт создан исключительно в информационных целях.</p>
         </div>
     </footer>
 
-    <!-- JavaScript для Back to Top и Поисковика -->
     <script>
-        // --- Back to Top Logic ---
-        const backToTopBtn = document.getElementById('backToTop');
+        let activeCategory = 'all';
 
+        // ВВерх
+        const backToTopBtn = document.getElementById('backToTop');
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 200) {
+            if (window.scrollY > 220) {
                 backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
                 backToTopBtn.classList.add('opacity-100', 'pointer-events-auto');
             } else {
@@ -827,59 +802,103 @@
         });
 
         function scrollToTop() {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // --- Search Logic with Keywords ---
-        function filterCards() {
-            const query = document.getElementById('siteSearch').value.toLowerCase().trim();
+        // Категории
+        function setCategoryFilter(category) {
+            activeCategory = category;
+
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                const isSelected = btn.getAttribute('data-cat-btn') === category;
+                if (isSelected) {
+                    btn.className = 'cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition-all bg-indigo-500 text-white shadow-sm shadow-indigo-500/25 shrink-0';
+                } else {
+                    btn.className = 'cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition-all text-gray-400 hover:text-white hover:bg-white/[0.05] shrink-0';
+                }
+            });
+
+            applyFilters();
+        }
+
+        // Фильтр поисковика
+        function applyFilters() {
+            const searchInput = document.getElementById('siteSearch');
+            const query = searchInput.value.toLowerCase().trim();
             const clearBtn = document.getElementById('clearSearch');
-            const cards = document.querySelectorAll('.searchable-card');
+            const shortcutBadge = document.getElementById('searchShortcut');
             const sections = document.querySelectorAll('.searchable-section');
+            const emptyState = document.getElementById('emptySearchState');
 
             if (query.length > 0) {
                 clearBtn.classList.remove('hidden');
+                shortcutBadge.classList.add('hidden');
             } else {
                 clearBtn.classList.add('hidden');
+                shortcutBadge.classList.remove('hidden');
             }
 
-            cards.forEach(card => {
-                // Считываем visible текст карточки + теги из атрибута data-keywords
-                const visibleText = card.textContent.toLowerCase();
-                const keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
-                
-                const fullTextToSearch = visibleText + ' ' + keywords;
+            let totalVisibleCards = 0;
 
-                // Проверяем наличие ключевого слова в объединенном тексте
-                if (fullTextToSearch.includes(query)) {
-                    card.style.display = '';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-
-            // Скрываем пустые категории/секции
             sections.forEach(section => {
-                const visibleCards = section.querySelectorAll('.searchable-card:not([style*="display: none"])');
-                if (visibleCards.length === 0 && query !== '') {
+                const sectionCat = section.getAttribute('data-category');
+                const matchesCategory = activeCategory === 'all' || sectionCat === activeCategory;
+
+                if (!matchesCategory) {
                     section.style.display = 'none';
-                } else {
-                    section.style.display = '';
+                    return;
                 }
+
+                const cards = section.querySelectorAll('.searchable-card');
+                let sectionVisibleCount = 0;
+
+                cards.forEach(card => {
+                    const visibleText = card.textContent.toLowerCase();
+                    const keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
+                    const fullText = visibleText + ' ' + keywords;
+
+                    if (fullText.includes(query)) {
+                        card.style.display = '';
+                        sectionVisibleCount++;
+                        totalVisibleCards++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                section.style.display = sectionVisibleCount === 0 ? 'none' : '';
             });
+
+            emptyState.classList.toggle('hidden', totalVisibleCards > 0);
         }
 
         function clearSearchInput() {
             const searchInput = document.getElementById('siteSearch');
             searchInput.value = '';
-            filterCards();
+            applyFilters();
             searchInput.focus();
         }
+
+        // Горячиеп клавишы
+        document.addEventListener('keydown', (e) => {
+            const searchInput = document.getElementById('siteSearch');
+            const isTyping = ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName);
+
+            if (e.key === '/' && !isTyping) {
+                e.preventDefault();
+                searchInput.focus();
+            } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+                if (searchInput.value) {
+                    clearSearchInput();
+                } else {
+                    searchInput.blur();
+                }
+            }
+        });
     </script>
-<script src="assets/scripts/translations.js"></script>
-<script src="assets/scripts/language.js"></script>
+    <!-- Переводы -->
+    <script src="assets/scripts/translations.js"></script>
+    <!-- Скрипт для переводов -->
+    <script src="assets/scripts/language.js"></script>
 </body>
 </html>
