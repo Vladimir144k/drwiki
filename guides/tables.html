@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dungeon Rush — Статистика, Таблицы и Дропы</title>
+    <title>Dungeon Rush — Stats</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚔️</text></svg>">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -159,14 +159,6 @@
                 <button onclick="showMainSection('drop-chances', this)" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 border border-white/[0.06] text-gray-300 hover:text-white hover:bg-white/[0.05]">
                     <i class="fa-solid fa-percent text-emerald-400"></i>
                     <span data-i18n="tbl_tab_drops">Дропы & Опыт</span>
-                </button>
-                <button onclick="showMainSection('stats', this)" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 border border-white/[0.06] text-gray-300 hover:text-white hover:bg-white/[0.05]">
-                    <i class="fa-solid fa-chart-simple text-cyan-400"></i>
-                    <span data-i18n="tbl_tab_stats">Статы и EXP</span>
-                </button>
-                <button onclick="showMainSection('gems', this)" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 border border-white/[0.06] text-gray-300 hover:text-white hover:bg-white/[0.05]">
-                    <i class="fa-solid fa-gem text-amber-400"></i>
-                    <span data-i18n="tbl_tab_gems">Фарм Гемов</span>
                 </button>
             </nav>
         </div>
@@ -577,126 +569,6 @@
             </div>
         </section>
 
-        <!-- РАЗДЕЛ 3: СТАТЫ И EXP -->
-        <section id="stats" class="main-section hidden scroll-mt-24 space-y-5">
-            <div class="flex items-center gap-3">
-                <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight flex items-center gap-2.5">
-                    <span class="w-7 h-7 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xs">
-                        <i class="fa-solid fa-chart-simple"></i>
-                    </span>
-                    <span data-i18n="tbl_exp_title">EXP-Статы & Celestial Ascent</span>
-                </h2>
-                <div class="h-px flex-1 bg-white/[0.06]"></div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <div class="hub-panel p-5 space-y-4">
-                    <div class="flex items-center gap-2 text-amber-400 font-bold text-sm sm:text-base">
-                        <i class="fa-solid fa-shield-halved"></i>
-                        <h3 data-i18n="tbl_celest_title">Celestial Ascent & Exceptional Предметы</h3>
-                    </div>
-                    <p class="text-gray-300 text-xs sm:text-sm leading-relaxed" data-i18n="tbl_celest_p1">
-                        EXP-статы — это уникальные бонусные характеристики, которые случайным образом генерируются на экипировке высшего ранга.
-                    </p>
-                    <ul class="space-y-2.5 text-xs text-gray-300">
-                        <li class="flex items-start bg-[#0B0D13] p-3 rounded-xl border border-white/[0.06]">
-                            <i class="fa-solid fa-angle-right text-amber-400 mt-0.5 mr-2"></i>
-                            <span data-i18n="tbl_celest_p2">Подземелье Celestial Ascent открывается при достижении 80 уровня.</span>
-                        </li>
-                        <li class="flex items-start bg-[#0B0D13] p-3 rounded-xl border border-white/[0.06]">
-                            <i class="fa-solid fa-angle-right text-amber-400 mt-0.5 mr-2"></i>
-                            <span data-i18n="tbl_celest_p3">Высокие этажи гарантируют выпадение Exceptional предметa с 1-2 сгенерированными EXP-статами.</span>
-                        </li>
-                        <li class="flex items-start bg-[#0B0D13] p-3 rounded-xl border border-white/[0.06]">
-                            <i class="fa-solid fa-angle-right text-amber-400 mt-0.5 mr-2"></i>
-                            <span data-i18n="tbl_celest_p4">Уровень дропа рассчитывается случайно и не зависит от текущего шмота.</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="hub-panel p-5 space-y-4">
-                    <div class="flex items-center gap-2 text-indigo-400 font-bold text-sm sm:text-base">
-                        <i class="fa-solid fa-filter"></i>
-                        <h3 data-i18n="tbl_autoloot_title">Настройки Фильтра Авто-ЛУТА</h3>
-                    </div>
-                    <p class="text-gray-300 text-xs sm:text-sm" data-i18n="tbl_autoloot_desc">
-                        Настройки сбора шмота для Exceptional предметов в инвентаре:
-                    </p>
-                    <div class="space-y-3">
-                        <div class="bg-[#0B0D13] border border-white/[0.06] p-4 rounded-xl">
-                            <div class="flex items-center justify-between mb-1.5">
-                                <span class="px-2.5 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/25 text-amber-300 text-xs font-mono font-bold">KEEP Mode</span>
-                                <i class="fa-solid fa-box-archive text-amber-400 text-xs"></i>
-                            </div>
-                            <p class="text-xs text-gray-300 leading-relaxed" data-i18n="tbl_keep_mode_desc">Сохраняет ВСЕ Exceptional шмотки без исключения, даже если статы не подходят под базовый фильтр.</p>
-                        </div>
-                        <div class="bg-[#0B0D13] border border-white/[0.06] p-4 rounded-xl">
-                            <div class="flex items-center justify-between mb-1.5">
-                                <span class="px-2.5 py-0.5 rounded-md bg-sky-500/15 border border-sky-500/25 text-sky-300 text-xs font-mono font-bold">ONLY Mode</span>
-                                <i class="fa-solid fa-filter-circle-xmark text-sky-400 text-xs"></i>
-                            </div>
-                            <p class="text-xs text-gray-300 leading-relaxed" data-i18n="tbl_only_mode_desc">Оставляет только те Exceptional вещи, у которых бонусные статы совпали с вашим фильтром. Остальное распыляется.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- РАЗДЕЛ 4: ФАРМ ГЕМОВ -->
-        <section id="gems" class="main-section hidden scroll-mt-24 space-y-5">
-            <div class="flex items-center gap-3">
-                <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight flex items-center gap-2.5">
-                    <span class="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xs">
-                        <i class="fa-solid fa-gem"></i>
-                    </span>
-                    <span data-i18n="tbl_gems_title">Фарм Гемов без Доната</span>
-                </h2>
-                <div class="h-px flex-1 bg-white/[0.06]"></div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="hub-card p-4 space-y-2.5">
-                    <div class="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/25 text-purple-400 flex items-center justify-center text-base">
-                        <i class="fa-solid fa-box-open"></i>
-                    </div>
-                    <h4 class="text-sm font-bold text-white" data-i18n="tbl_g1_title">1. Пролетающие сундуки</h4>
-                    <p class="text-xs text-gray-400 leading-relaxed" data-i18n="tbl_g1_desc">
-                        Дают по 6 гемов за просмотр рекламы. Качайте навык Gem Chance в Мастерстве для увеличения шанса на гемы вместо сундуков.
-                    </p>
-                </div>
-
-                <div class="hub-card p-4 space-y-2.5">
-                    <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/25 text-indigo-400 flex items-center justify-center text-base">
-                        <i class="fa-solid fa-angles-up"></i>
-                    </div>
-                    <h4 class="text-sm font-bold text-white" data-i18n="tbl_g2_title">2. Прокачка Уровней</h4>
-                    <p class="text-xs text-gray-400 leading-relaxed" data-i18n="tbl_g2_desc">
-                        После 100 уровня персонажа за каждый новый уровень вы получаете фиксированно 120 гемов.
-                    </p>
-                </div>
-
-                <div class="hub-card p-4 space-y-2.5">
-                    <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/25 text-amber-400 flex items-center justify-center text-base">
-                        <i class="fa-solid fa-trophy"></i>
-                    </div>
-                    <h4 class="text-sm font-bold text-white" data-i18n="tbl_g3_title">3. События & Турниры</h4>
-                    <p class="text-xs text-gray-400 leading-relaxed" data-i18n="tbl_g3_desc">
-                        PVP Арена, Boss Rush, Time Warp Event и Battle Pass дают солидные пачки гемов за высокие места.
-                    </p>
-                </div>
-
-                <div class="rounded-2xl bg-[#131620]/80 border border-rose-500/25 p-4 space-y-2.5">
-                    <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/25 text-rose-400 flex items-center justify-center text-base">
-                        <i class="fa-solid fa-ban"></i>
-                    </div>
-                    <h4 class="text-sm font-bold text-rose-400" data-i18n="tbl_g4_title">Клановые Войны</h4>
-                    <p class="text-xs text-gray-400 leading-relaxed" data-i18n="tbl_g4_desc">
-                        Внимание! За участие в Войнах Кланов гемы НЕ начисляются.
-                    </p>
-                </div>
-            </div>
-        </section>
-
     </main>
 
     <!-- Футер -->
@@ -823,7 +695,8 @@
             121: "9 210 000", 122: "9 450 000", 123: "9 690 000", 124: "9 940 000", 125: "10 200 000", 126: "10 470 000", 127: "10 740 000", 128: "11 020 000", 129: "11 310 000", 130: "11 600 000",
             131: "11 900 000", 132: "12 210 000", 133: "12 530 000", 134: "12 850 000", 135: "13 190 000", 136: "13 530 000", 137: "13 880 000", 138: "14 240 000", 139: "14 610 000", 140: "14 990 000",
             141: "15 380 000", 142: "15 780 000", 143: "16 190 000", 144: "16 610 000", 145: "17 050 000", 146: "17 490 000", 147: "17 940 000", 148: "18 410 000", 149: "18 890 000", 150: "19 380 000",
-            151: "19 880 000", 152: "20 400 000", 153: "20 930 000", 154: "21 480 000", 155: "22 030 000", 156: "22 610 000", 157: "23 200 000"
+            151: "19 880 000", 152: "20 400 000", 153: "20 930 000", 154: "21 480 000", 155: "22 030 000", 156: "22 610 000", 157: "23 200 000", 158: "23 800 000" , 159: "24 420 000", 160: "25 050 000",
+            161: "25 700 000", 162: "26 370 000", 163: "27 060 000", 164: "27 760 000", 165: "28 480 000", 166: "29 220 000", 167: "29 980 000", 168: "30 760 000", 169: "31 560 000",
         };
 
         const rawRarityMap = {
